@@ -1,0 +1,159 @@
+﻿<UserControl x:Class="FitnessClub.Views.VisitsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Журнал посещений" FontSize="28" 
+                   FontWeight="Bold" Foreground="#1A1A2E" 
+                   Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Height="44" Margin="0,0,10,0"
+                    Background="#10B981" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"
+                    Click="btnMarkVisit_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10" Padding="16,0">
+                            <StackPanel Orientation="Horizontal" 
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="✓" FontSize="18" 
+                                          Margin="0,0,8,0"/>
+                                <TextBlock Text="Отметить посещение" 
+                                          FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button Grid.Column="1" Height="44" Margin="0,0,10,0"
+                    Background="#3B82F6" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"
+                    Click="btnFilterToday_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10" Padding="16,0">
+                            <StackPanel Orientation="Horizontal" 
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="📅" FontSize="16" 
+                                          Margin="0,0,8,0"/>
+                                <TextBlock Text="Сегодня" 
+                                          FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button Grid.Column="2" Height="44" Margin="0,0,20,0"
+                    Background="#64748B" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"
+                    Click="btnFilterAll_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10" Padding="16,0">
+                            <StackPanel Orientation="Horizontal" 
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="📋" FontSize="16" 
+                                          Margin="0,0,8,0"/>
+                                <TextBlock Text="Все" 
+                                          FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Border Grid.Column="3" Height="44"
+                    BorderBrush="#E2E8F0" BorderThickness="1" 
+                    CornerRadius="10" Background="White">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txtSearch" Grid.Column="0" 
+                            BorderThickness="0" Padding="12,0" 
+                            FontSize="14" VerticalAlignment="Center"
+                            Background="Transparent"/>
+
+                    <Button Grid.Column="1" Width="44" Height="44"
+                            Background="Transparent" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="btnSearch_Click">
+                        <TextBlock Text="🔍" FontSize="16"/>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" CornerRadius="15" Background="White"
+                BorderBrush="#E2E8F0" BorderThickness="1">
+            <DataGrid x:Name="dgVisits" AutoGenerateColumns="False" 
+                     IsReadOnly="True" HeadersVisibility="Column"
+                     GridLinesVisibility="None" BorderThickness="0"
+                     Background="Transparent" RowHeight="50">
+
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F8FAFC"/>
+                        <Setter Property="Foreground" Value="#64748B"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="15,12"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="White"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#EFF6FF"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" 
+                                       Binding="{Binding date_of_visit, StringFormat=dd.MM.yyyy HH:mm}" 
+                                       Width="130"/>
+                    <DataGridTextColumn Header="Клиент" 
+                                       Binding="{Binding client_name}" 
+                                       Width="160"/>
+                    <DataGridTextColumn Header="Тип посещения" 
+                                       Binding="{Binding visit_type}" 
+                                       Width="130"/>
+                    <DataGridTextColumn Header="Зал" 
+                                       Binding="{Binding gym_name}" 
+                                       Width="140"/>
+                    <DataGridTextColumn Header="Тренер" 
+                                       Binding="{Binding coach_name}" 
+                                       Width="140"/>
+                    <DataGridTextColumn Header="Осталось занятий" 
+                                       Binding="{Binding remaining_after}" 
+                                       Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

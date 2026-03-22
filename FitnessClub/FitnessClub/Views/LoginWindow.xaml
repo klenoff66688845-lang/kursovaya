@@ -1,0 +1,77 @@
+﻿<Window x:Class="FitnessClub.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fitness Club" Height="500" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F0F2F5">
+
+    <Grid>
+        <Border Width="360" Height="420" CornerRadius="20" 
+                Background="White" VerticalAlignment="Center" 
+                HorizontalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="30" ShadowDepth="10" 
+                                 Opacity="0.1" Color="#000000"/>
+            </Border.Effect>
+
+            <StackPanel Margin="40">
+                <!-- Логотип -->
+                <TextBlock Text="🏋️" FontSize="48" 
+                          HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Fitness Club" FontSize="24" 
+                          FontWeight="Bold" Foreground="#1A1A2E"
+                          HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                <!-- Логин -->
+                <TextBlock Text="Логин" FontSize="12" Foreground="#64748B" 
+                          Margin="0,0,0,5"/>
+                <Border BorderBrush="#E2E8F0" BorderThickness="1" 
+                        CornerRadius="10" Margin="0,0,0,15">
+                    <TextBox x:Name="txtLogin" BorderThickness="0" 
+                            Padding="12" FontSize="14" 
+                            Background="Transparent"/>
+                </Border>
+
+                <!-- Пароль -->
+                <TextBlock Text="Пароль" FontSize="12" Foreground="#64748B" 
+                          Margin="0,0,0,5"/>
+                <Border BorderBrush="#E2E8F0" BorderThickness="1" 
+                        CornerRadius="10" Margin="0,0,0,20">
+                    <PasswordBox x:Name="txtPassword" BorderThickness="0" 
+                                Padding="12" FontSize="14" 
+                                Background="Transparent"/>
+                </Border>
+
+                <!-- Ошибка -->
+                <TextBlock x:Name="txtError" Foreground="#DC2626" 
+                          FontSize="12" TextAlignment="Center" 
+                          Margin="0,0,0,15" Visibility="Collapsed"/>
+
+                <!-- Кнопка входа -->
+                <Button Height="50" Content="Войти" FontSize="16" 
+                        FontWeight="SemiBold" Foreground="White"
+                        Click="btnLogin_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="#667eea" 
+                                    CornerRadius="10" 
+                                    x:Name="border">
+                                <ContentPresenter 
+                                    HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Подсказка -->
+                <TextBlock Text="admin / admin123" 
+                          FontSize="11" Foreground="#94A3B8"
+                          HorizontalAlignment="Center" 
+                          Margin="0,20,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
